@@ -74,7 +74,7 @@
                         Kami bekerja sama langsung dengan para petani kopi di dataran tinggi untuk memastikan setiap biji yang kami sangrai memiliki cerita dan kualitas yang luar biasa. Setiap cangkir yang kami sajikan adalah bentuk penghormatan kami terhadap kerja keras mereka.
                     </p>
                     <p class="fst-italic fw-bold fs-5" style="color: var(--serena-red);">
-                        "More than just coffee, it's a feeling."
+                        "Siapa bilang kopi gak bisa lembut?"
                     </p>
                 </div>
             </div>
