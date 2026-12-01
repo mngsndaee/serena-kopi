@@ -146,9 +146,9 @@
                             </a>
                             <!-- Isi Dropdown -->
                             <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="menuDropdown" style="background-color: #fff; border-radius: 10px;">
-                                <li><a class="dropdown-item fw-medium py-2" href="/menu">Premium Coffee</a></li>
-                                <li><a class="dropdown-item fw-medium py-2" href="/menu">Classic Coffee</a></li>
-                                <li><a class="dropdown-item fw-medium py-2" href="/menu">Non Coffee</a></li>
+                                <li><a class="dropdown-item fw-medium py-2" href="/menu#black-coffee">Black Coffee</a></li>
+                                <li><a class="dropdown-item fw-medium py-2" href="/menu#premium-coffee">Premium Coffee</a></li>
+                                <li><a class="dropdown-item fw-medium py-2" href="/menu#serenas-signature">Serena's Signature</a></li>
                             </ul>
                         </li>
 

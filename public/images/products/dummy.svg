@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#F6D9C4"/>
+  <ellipse cx="400" cy="660" rx="190" ry="24" fill="#000" opacity="0.12"/>
+  <path d="M455 80 L490 90 L430 320 L398 312 Z" fill="#E42217"/>
+  <path d="M245 220 H555 L505 640 Q502 660 480 660 H320 Q298 660 295 640 Z" fill="#fff" opacity="0.75"/>
+  <path d="M262 290 H538 L497 632 Q495 644 480 644 H320 Q305 644 303 632 Z" fill="#4A2515"/>
+  <path d="M262 290 H538 L524 410 Q470 450 400 415 Q330 380 276 408 Z" fill="#8A5230"/>
+  <rect x="230" y="200" width="340" height="30" rx="15" fill="#fff"/>
+  <text x="400" y="740" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" fill="#4A2515">Gambar dummy</text>
+</svg>

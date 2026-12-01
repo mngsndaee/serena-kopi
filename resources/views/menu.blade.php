@@ -1,37 +1,67 @@
 @extends('layout.master')
 
 @section('konten')
+@php
+    $subtitles = [
+        'Black Coffee' => 'Jika kamu suka yang pahiitt',
+        'Premium Coffee' => 'Jika kamu pecinta kopi sejati',
+        "Serena's Signature" => 'Jika kamu pecinta Serena Kopi dan suka kopi lembut',
+    ];
+@endphp
 <div class="container mt-4 mb-5">
     <!-- Breadcrumb -->
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/" style="color: var(--serena-red); text-decoration: none;">Home</a></li>
+            <li class="breadcrumb-item"><a href="/home" style="color: var(--serena-red); text-decoration: none;">Home</a></li>
             <li class="breadcrumb-item active" aria-current="page">Menu</li>
         </ol>
     </nav>
 
     <div class="text-center my-4">
-        <h2 class="display-5 fw-bold" style="font-family: 'Playfair Display', serif;">Our Menu</h2>
-        <p class="text-muted">Pilih racikan kopi dan minuman favoritmu.</p>
+        <h2 class="display-5 fw-bold">Our Menu</h2>
+        <p class="text-muted">Pilih racikan kopi favoritmu.</p>
     </div>
 
     @foreach($menus as $category => $items)
-        <h3 class="mt-5 mb-3 fw-bold border-bottom pb-2" style="color: var(--serena-red); border-color: #d1b8a0 !important;">
-            {{ $category }}
-        </h3>
-        
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-            @foreach($items as $item)
-                <div class="col">
-                    <div class="card h-100 border-0 shadow-sm" style="background-color: #fff;">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <h5 class="card-title mb-0 fw-semibold">{{ $item->name }}</h5>
-                            <span class="badge rounded-pill" style="background-color: var(--serena-red); font-size: 1rem;">{{ $item->price }}</span>
-                        </div>
-                    </div>
+        @if($category !== \App\Models\Menu::ADD_ON_CATEGORY)
+            <section id="{{ \Illuminate\Support\Str::slug($category) }}" style="scroll-margin-top: 110px;">
+                <div class="mt-5 mb-3 border-bottom pb-2" style="border-color: #d1b8a0 !important;">
+                    <h3 class="fw-bold mb-1" style="color: var(--serena-red);">{{ $category }}</h3>
+                    <small class="text-muted">{{ $subtitles[$category] ?? '' }}</small>
                 </div>
-            @endforeach
-        </div>
+
+                <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
+                    @foreach($items as $item)
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm overflow-hidden" style="background-color: #fff;">
+                                @include('partials.menu-image', ['menu' => $item])
+                                <div class="card-body">
+                                    @if($item->is_recommended)
+                                        <span class="badge text-bg-warning mb-2">👍 Favorit</span>
+                                    @endif
+                                    <h5 class="card-title fs-6 fw-semibold">
+                                        <a href="{{ route('product-detail', $item) }}" class="stretched-link text-reset text-decoration-none">{{ $item->name }}</a>
+                                    </h5>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <span class="badge rounded-pill" style="background-color: var(--serena-red);">Hot {{ \App\Models\Menu::shortPrice($item->price_hot) }}</span>
+                                        <span class="badge rounded-pill" style="background-color: var(--serena-red);">Cold {{ \App\Models\Menu::shortPrice($item->price_cold) }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        @else
+            <div class="card border-0 shadow-sm text-center mt-5" style="background-color: #fff;">
+                <div class="card-body">
+                    <h5 class="fw-bold" style="color: var(--serena-red);">Add On+</h5>
+                    @foreach($items as $item)
+                        <span class="mx-2">{{ $item->name }} <strong>+{{ \App\Models\Menu::shortPrice($item->price_cold) }}</strong></span>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     @endforeach
 </div>
 @endsection
