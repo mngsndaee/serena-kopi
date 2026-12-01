@@ -19,8 +19,8 @@
             <div class="carousel-item">
                 <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1920&auto=format&fit=crop" class="d-block w-100" style="height: 70vh; object-fit: cover; filter: brightness(0.6);" alt="Coffee 2">
                 <div class="carousel-caption d-none d-md-block text-start">
-                    <h1 class="display-4 fw-bold">Tempat Nyaman untuk Berkumpul</h1>
-                    <p class="fs-5">Suasana hangat, cocok untuk kerja atau bersantai.</p>
+                    <h1 class="display-4 fw-bold">Ngopi dulu sebelum nugas!</h1>
+                    <p class="fs-5">Jadi teman baikmu saat nugas berat!</p>
                 </div>
             </div>
             <div class="carousel-item">
@@ -49,7 +49,7 @@
             </div>
             <div class="col-lg-6 ps-lg-5">
                 <h6 class="fw-bold mb-2" style="color: var(--serena-red); letter-spacing: 2px;">SELAMAT DATANG</h6>
-                <h2 class="display-5 fw-bold mb-3">Halo, Penikmat Kopi!</h2>
+                <h2 class="display-5 fw-bold mb-3">Halo, Warga Serena!</h2>
                 <p class="lead text-muted mb-4">Kami senang kamu mampir ke Serena. Di sini, kami percaya bahwa secangkir kopi bukan sekadar minuman, melainkan alasan untuk berhenti sejenak, bercerita, dan menikmati momen.</p>
                 <a href="/menu" class="btn btn-serena">Lihat Menu Kami</a>
             </div>
@@ -68,11 +68,10 @@
             <div class="row justify-content-center">
                 <div class="col-lg-8 text-center">
                     <p class="fs-5 text-muted mb-4" style="line-height: 1.8;">
-                        Berawal dari kecintaan kami terhadap biji kopi lokal Nusantara, <strong>Serena</strong> lahir pada tahun 2020. Kami bermimpi menciptakan ruang di mana setiap orang bisa menikmati kopi kualitas terbaik dengan harga yang bersahabat. 
+                        Serena Kopi lahir dari keyakinan sederhana bahwa menikmati kopi tidak harus identik dengan rasa pahit pekat dan kadar kafein tinggi, terutama bagi mahasiswa dan orang muda yang ingin menikmati kopi tanpa rasa cemas. Nama <strong>Serena</strong> dipilih untuk merepresentasikan suasana tenang, ringan, dan menenangkan yang ingin dihadirkan dalam setiap cangkir kopi yang ramah di lambung namun tetap nikmat dan berkualitas. 
                     </p>
                     <p class="fs-5 text-muted mb-4" style="line-height: 1.8;">
-                        Kami bekerja sama langsung dengan para petani kopi di dataran tinggi untuk memastikan setiap biji yang kami sangrai memiliki cerita dan kualitas yang luar biasa. Setiap cangkir yang kami sajikan adalah bentuk penghormatan kami terhadap kerja keras mereka.
-                    </p>
+                        Berawal dari usaha kecil yang dikelola secara mandiri, Serena Kopi tumbuh dengan semangat menghadirkan kopi terjangkau yang tetap berkualitas, karena kopi bukan sekadar minuman melainkan bagian dari gaya hidup—teman belajar, bekerja, dan bersantai. Kini Serena Kopi melangkah lebih jauh dengan menghadirkan website sebagai rumah digitalnya, agar pelanggan dapat mengenal produk dan menikmati Serena Kopi kapan saja dan di mana saja.</p>
                     <p class="fst-italic fw-bold fs-5" style="color: var(--serena-red);">
                         "Siapa bilang kopi gak bisa lembut?"
                     </p>
