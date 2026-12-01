@@ -2,36 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Contracts\View\View;
-use Illuminate\Http\Request;
 use App\Models\Menu;
+use Illuminate\View\View;
 
 class PageController extends Controller
 {
-    public function menu()
+    public function home(): View
+    {
+        return view('home');
+    }
+
+    public function menu(): View
     {
         $menus = Menu::all()->groupBy('category');
+
         return view('menu', compact('menus'));
     }
 
-    public function productDetail(?Menu $menu = null): View
+    public function productDetail(Menu $menu): View
     {
-        // Kalau dibuka tanpa id (/product-detail), tampilkan minuman pertama.
-        $menu ??= Menu::where('category', '!=', Menu::ADD_ON_CATEGORY)->orderBy('id')->first();
-
-        // Add On bukan produk, jadi tidak punya halaman detail.
-        abort_if($menu?->category === Menu::ADD_ON_CATEGORY, 404);
-
-        $addOns = Menu::where('category', Menu::ADD_ON_CATEGORY)->orderBy('id')->get();
-
-        $relatedMenus = $menu
-            ? Menu::where('category', $menu->category)->whereKeyNot($menu->id)->orderBy('id')->limit(3)->get()
-            : collect();
+        $addOns = Menu::where('category', Menu::ADD_ON_CATEGORY)->get();
+        $relatedMenus = Menu::where('id', '!=', $menu->id)
+            ->where('category', '!=', Menu::ADD_ON_CATEGORY)
+            ->limit(3)
+            ->get();
 
         return view('product-detail', compact('menu', 'addOns', 'relatedMenus'));
     }
 
-    public function about()
+    public function about(): View
     {
         return view('about');
     }

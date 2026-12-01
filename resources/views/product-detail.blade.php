@@ -7,6 +7,45 @@
         border-color: var(--serena-red);
         color: var(--serena-cream);
     }
+    .qty-stepper {
+        display: inline-flex;
+        align-items: center;
+        border: 1.5px solid var(--serena-red);
+        border-radius: 999px;
+        overflow: hidden;
+        background-color: #fff;
+        height: 44px;
+    }
+    .qty-stepper button {
+        width: 40px;
+        height: 100%;
+        border: none;
+        background: transparent;
+        color: var(--serena-red);
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .qty-stepper button:hover {
+        background-color: var(--serena-red);
+        color: var(--serena-cream);
+    }
+    .qty-stepper input {
+        width: 46px;
+        border: none;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #2b1d16;
+        background: transparent;
+        outline: none;
+    }
+    .qty-stepper input::-webkit-inner-spin-button,
+    .qty-stepper input::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
 </style>
 <div class="container mt-4 mb-5">
     @if($menu)
@@ -60,14 +99,40 @@
                     </div>
                 @endif
 
-                <div class="d-flex justify-content-between align-items-center my-4">
-                    <span class="fs-5">Total</span>
-                    <span class="fs-3 fw-bold" id="total-price">Rp{{ number_format($menu->price_hot ?? $menu->price_cold, 0, ',', '.') }}</span>
+                <div class="card border-0 shadow-sm mt-4" style="background-color: #fff;">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <span class="fw-bold d-block">Jumlah Pesanan</span>
+                                <small class="text-muted" id="unit-price-text">Harga satuan: Rp{{ number_format($menu->price_hot ?? $menu->price_cold, 0, ',', '.') }}</small>
+                            </div>
+                            <div class="qty-stepper">
+                                <button type="button" id="qty-minus" aria-label="Kurangi jumlah">&minus;</button>
+                                <input type="number" id="qty-display" value="1" min="1" max="50" readonly>
+                                <button type="button" id="qty-plus" aria-label="Tambah jumlah">+</button>
+                            </div>
+                        </div>
+
+                        <div class="border-top pt-3 d-flex justify-content-between align-items-center">
+                            <span class="fs-5 fw-semibold">Total Harga</span>
+                            <span class="fs-3 fw-bold" style="color: var(--serena-red);" id="total-price">Rp{{ number_format($menu->price_hot ?? $menu->price_cold, 0, ',', '.') }}</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="d-flex flex-wrap gap-3">
-                    <a href="https://wa.me/6289676417925" id="order-button" data-name="{{ $menu->name }}" target="_blank" rel="noopener" class="btn btn-serena">Pesan via WhatsApp</a>
-                    <a href="{{ route('menu') }}" class="btn btn-serena-outline">Kembali ke Menu</a>
+                <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                    <form action="{{ route('cart.add') }}" method="POST" id="add-to-cart-form" class="m-0">
+                        @csrf
+                        <input type="hidden" name="menu_id" value="{{ $menu->id }}">
+                        <input type="hidden" name="variant" id="cart-variant" value="{{ $menu->price_hot !== null ? 'Hot' : 'Cold' }}">
+                        <input type="hidden" name="up_size" id="cart-up-size" value="0">
+                        <input type="hidden" name="double_shot" id="cart-double-shot" value="0">
+                        <input type="hidden" name="quantity" id="cart-quantity" value="1">
+                        <button type="submit" class="btn btn-serena px-4 py-2 fw-semibold">+ Tambah ke Keranjang</button>
+                    </form>
+
+                    <a href="https://wa.me/6289676417925" id="order-button" data-name="{{ $menu->name }}" target="_blank" rel="noopener" class="btn btn-serena-outline py-2">Pesan via WhatsApp</a>
+                    <a href="{{ route('menu') }}" class="btn btn-serena-outline py-2">Kembali ke Menu</a>
                 </div>
             </div>
         </div>
@@ -99,24 +164,41 @@
             const orderButton = document.getElementById('order-button');
             const temperatureInputs = document.querySelectorAll('.temperature');
             const addOnInputs = document.querySelectorAll('.add-on');
+            const qtyDisplay = document.getElementById('qty-display');
+            const cartQuantityInput = document.getElementById('cart-quantity');
+            const qtyMinus = document.getElementById('qty-minus');
+            const qtyPlus = document.getElementById('qty-plus');
 
-            // Hitung ulang total dan isi pesan WhatsApp
             function updateOrder() {
                 const temperature = document.querySelector('.temperature:checked');
-                let total = Number(temperature.value);
+                let unitPrice = Number(temperature.value);
                 const selected = [];
+                const checkedAddOnNames = [];
 
                 addOnInputs.forEach((input) => {
                     if (input.checked) {
-                        total += Number(input.value);
+                        unitPrice += Number(input.value);
                         selected.push(input.dataset.name);
+                        checkedAddOnNames.push(input.dataset.name.toLowerCase());
                     }
                 });
 
+                const qty = Math.max(1, Math.min(50, Number(qtyDisplay.value) || 1));
+                qtyDisplay.value = qty;
+                cartQuantityInput.value = qty;
+
+                const total = unitPrice * qty;
+
+                document.getElementById('cart-variant').value = temperature.dataset.name;
+                document.getElementById('cart-up-size').value = checkedAddOnNames.some((n) => n.includes('up size')) ? '1' : '0';
+                document.getElementById('cart-double-shot').value = checkedAddOnNames.some((n) => n.includes('double shot')) ? '1' : '0';
+
+                const unitText = 'Rp' + unitPrice.toLocaleString('id-ID');
                 const totalText = 'Rp' + total.toLocaleString('id-ID');
+                document.getElementById('unit-price-text').textContent = 'Harga satuan: ' + unitText;
                 document.getElementById('total-price').textContent = totalText;
 
-                let message = 'Halo Serena, saya mau pesan ' + orderButton.dataset.name + ' (' + temperature.dataset.name + ')';
+                let message = 'Halo Serena, saya mau pesan ' + qty + 'x ' + orderButton.dataset.name + ' (' + temperature.dataset.name + ')';
                 if (selected.length > 0) {
                     message += ' + ' + selected.join(', ');
                 }
@@ -124,6 +206,22 @@
 
                 orderButton.href = 'https://wa.me/6289676417925?text=' + encodeURIComponent(message);
             }
+
+            qtyMinus.addEventListener('click', () => {
+                const current = Number(qtyDisplay.value) || 1;
+                if (current > 1) {
+                    qtyDisplay.value = current - 1;
+                    updateOrder();
+                }
+            });
+
+            qtyPlus.addEventListener('click', () => {
+                const current = Number(qtyDisplay.value) || 1;
+                if (current < 50) {
+                    qtyDisplay.value = current + 1;
+                    updateOrder();
+                }
+            });
 
             [...temperatureInputs, ...addOnInputs].forEach((input) => input.addEventListener('change', updateOrder));
             updateOrder();

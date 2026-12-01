@@ -1,4 +1,6 @@
 @php
+    $menuName = is_object($menu) ? ($menu->name ?? 'Menu') : (is_string($menu) ? $menu : 'Menu');
+
     // ID foto dari Unsplash (gratis dipakai: https://unsplash.com/license)
     $unsplashPhotos = [
         'V60 Arabica' => '1774296479035-4c6075e0c340',
@@ -24,10 +26,11 @@
         'Kopi Susu Rumah' => '1781663904565-cfdf6a21a9d9',
     ];
 
-    $unsplashId = $unsplashPhotos[$menu->name] ?? '1461023058943-07fcbe16d735';
+    $unsplashId = $unsplashPhotos[$menuName] ?? '1461023058943-07fcbe16d735';
 
     // Foto sendiri di public/images/products/ selalu diutamakan
-    $source = $menu->photoUrl() ?? 'https://images.unsplash.com/photo-'.$unsplashId.'?auto=format&fit=crop&w=600&h=600&q=75';
+    $customPhoto = (is_object($menu) && method_exists($menu, 'photoUrl')) ? $menu->photoUrl() : null;
+    $source = $customPhoto ?? 'https://images.unsplash.com/photo-'.$unsplashId.'?auto=format&fit=crop&w=600&h=600&q=75';
 @endphp
 
-<img src="{{ $source }}" alt="{{ $menu->name }}" class="w-100 {{ $class ?? '' }}" style="aspect-ratio: 1; object-fit: cover; background-color: #f6d9c4;" loading="lazy">
+<img src="{{ $source }}" alt="{{ $menuName }}" class="w-100 {{ $class ?? '' }}" style="aspect-ratio: 1; object-fit: cover; background-color: #f6d9c4;" loading="lazy">

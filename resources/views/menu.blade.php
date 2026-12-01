@@ -1,6 +1,17 @@
 @extends('layout.master')
 
 @section('konten')
+<style>
+    .serena-menu-card {
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+        border-radius: 14px;
+    }
+    .serena-menu-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14) !important;
+    }
+</style>
+
 @php
     $subtitles = [
         'Black Coffee' => 'Jika kamu suka yang pahiitt',
@@ -33,7 +44,7 @@
                 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
                     @foreach($items as $item)
                         <div class="col">
-                            <div class="card h-100 border-0 shadow-sm overflow-hidden" style="background-color: #fff;">
+                            <div class="card h-100 border-0 shadow-sm overflow-hidden serena-menu-card" style="background-color: #fff;">
                                 @include('partials.menu-image', ['menu' => $item])
                                 <div class="card-body">
                                     @if($item->is_recommended)
