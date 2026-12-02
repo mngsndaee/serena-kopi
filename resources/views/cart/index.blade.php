@@ -43,8 +43,8 @@
                                         <h2 class="h5 fw-bold mb-1">{{ $item['menu']->name }}</h2>
                                         <p class="small text-muted mb-2">
                                             Varian: <strong style="color: var(--serena-red);">{{ $item['variant'] }}</strong>
-                                            @if ($item['up_size']) &bull; Up Size (+Rp5.000) @endif
-                                            @if ($item['double_shot']) &bull; Double Shot (+Rp6.000) @endif
+                                            @if ($item['up_size']) &bull; Up Size (+Rp{{ number_format(\App\Services\OrderPricingService::UP_SIZE_PRICE, 0, ',', '.') }}) @endif
+                                            @if ($item['double_shot']) &bull; Double Shot (+Rp{{ number_format(\App\Services\OrderPricingService::DOUBLE_SHOT_PRICE, 0, ',', '.') }}) @endif
                                         </p>
                                         <p class="small mb-0">
                                             Satuan: Rp{{ number_format($item['unit_price'], 0, ',', '.') }}
