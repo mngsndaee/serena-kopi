@@ -6,8 +6,8 @@ use App\Models\Menu;
 
 class OrderPricingService
 {
-    public const UP_SIZE_PRICE = 5000;
-    public const DOUBLE_SHOT_PRICE = 6000;
+    public const UP_SIZE_PRICE = 2000;
+    public const DOUBLE_SHOT_PRICE = 4000;
 
     public function calculateUnitPrice(Menu $menu, bool $upSize, bool $doubleShot, string $variant = 'Hot'): int
     {
